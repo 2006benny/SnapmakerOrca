@@ -232,6 +232,20 @@ void LayerRegion::make_perimeters(const SurfaceCollection &slices, const LayerRe
     g.overhang_flow         = this->bridging_flow(frPerimeter, object_config.thick_bridges);
     g.solid_infill_flow     = this->flow(frSolidInfill);
 
+    // Orca: hand the generator the other regions' slices and the layer outline so that external
+    // perimeters running along another color/config region can be reclassified as buried.
+    ExPolygons neighbor_region_slices;
+    for (const LayerRegion *other_layerm : this->layer()->regions()) {
+        if (std::find(compatible_regions.begin(), compatible_regions.end(), other_layerm) != compatible_regions.end())
+            continue;
+        for (const Surface &surface : other_layerm->slices.surfaces)
+            neighbor_region_slices.emplace_back(surface.expolygon);
+    }
+    if (!neighbor_region_slices.empty()) {
+        g.neighbor_region_slices = &neighbor_region_slices;
+        g.layer_slices           = &this->layer()->lslices;
+    }
+
     if (this->layer()->object()->config().wall_generator.value == PerimeterGeneratorType::Arachne && !spiral_mode)
         g.process_arachne();
     else

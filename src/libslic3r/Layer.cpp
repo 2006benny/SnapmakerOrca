@@ -188,6 +188,7 @@ bool Layer::is_perimeter_compatible(const PrintRegion& a, const PrintRegion& b)
 		&& config.inner_wall_speed             == other_config.inner_wall_speed
 		&& config.outer_wall_speed    == other_config.outer_wall_speed
 		&& config.small_perimeter_speed    == other_config.small_perimeter_speed
+		&& config.color_interface_speed    == other_config.color_interface_speed
         && config.gap_infill_speed.value == other_config.gap_infill_speed.value
         && config.filter_out_gap_fill.value == other_config.filter_out_gap_fill.value
 		&& config.detect_overhang_wall                   == other_config.detect_overhang_wall

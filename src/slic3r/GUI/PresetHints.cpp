@@ -106,6 +106,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
     // double gap_infill_speed                   = print_config.opt_bool("filter_out_gap_fill") ? print_config.opt_float("gap_infill_speed") : 0.;
     double sparse_infill_speed                     = print_config.opt_float("sparse_infill_speed");
     double small_perimeter_speed            = print_config.get_abs_value("small_perimeter_speed", inner_wall_speed);
+    double color_interface_speed            = print_config.get_abs_value("color_interface_speed", inner_wall_speed);
     double internal_solid_infill_speed               = print_config.opt_float("internal_solid_infill_speed");
     double top_surface_speed           = print_config.opt_float("top_surface_speed");
     // Maximum print speed when auto-speed is enabled by setting any of the above speed values to zero.
@@ -168,7 +169,7 @@ std::string PresetHints::maximum_volumetric_flow_description(const PresetBundle 
             }
         };
         if (perimeter_extruder_active) {
-            test_flow(frExternalPerimeter, outer_wall_line_width, std::max(outer_wall_speed, small_perimeter_speed), L("outer wall"));
+            test_flow(frExternalPerimeter, outer_wall_line_width, std::max(outer_wall_speed, std::max(small_perimeter_speed, color_interface_speed)), L("outer wall"));
             test_flow(frPerimeter,         inner_wall_line_width,          std::max(inner_wall_speed,          small_perimeter_speed), L("inner wall"));
         }
         if (! bridging && infill_extruder_active)

@@ -67,6 +67,11 @@ public:
     const ExPolygons            *upper_slices;
     const SurfaceCollection     *upper_slices_same_region;
     const ExPolygons            *lower_slices;
+    // Orca: slices of all other regions of the same layer (different color/config); external
+    // perimeters coinciding with them are buried color interfaces.
+    const ExPolygons            *neighbor_region_slices = nullptr;
+    // Orca: outline of the current layer (lslices), the air reference of the detection.
+    const ExPolygons            *layer_slices = nullptr;
     double                       layer_height;
     int                          layer_id;
     coordf_t                     slice_z;
@@ -135,8 +140,11 @@ public:
     //BBS
     double      smaller_width_ext_mm3_per_mm()   const { return m_ext_mm3_per_mm_smaller_width; }
     Polygons    lower_slices_polygons() const { return m_lower_slices_polygons; }
+    // Orca: detection zone for buried color-interface walls, see init_neighbor_clip().
+    const Polygons& neighbor_clip() const { return m_neighbor_clip; }
 
 private:
+    void init_neighbor_clip();
     std::vector<Polygons>     generate_lower_polygons_series(float width);
     void split_top_surfaces(const ExPolygons &orig_polygons, ExPolygons &top_fills, ExPolygons &non_top_polygons, ExPolygons &fill_clip) const;
     void apply_extra_perimeters(ExPolygons& infill_area);
@@ -151,6 +159,7 @@ private:
     //BBS
     double      m_ext_mm3_per_mm_smaller_width;
     Polygons    m_lower_slices_polygons;
+    Polygons    m_neighbor_clip;
 };
 
 }

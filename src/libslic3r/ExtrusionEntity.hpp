@@ -37,6 +37,9 @@ enum ExtrusionRole : uint8_t {
     erSupportTransition,
     erWipeTower,
     erCustom,
+    // Orca: external perimeter that coincides with the boundary of a neighboring region of another
+    // color/config, i.e. buried inside the part.
+    erColorInterfacePerimeter,
     // Extrusion role for a collection with multiple extrusion roles.
     erMixed,
     erCount
@@ -57,7 +60,8 @@ inline bool is_perimeter(ExtrusionRole role)
 {
     return role == erPerimeter
         || role == erExternalPerimeter
-        || role == erOverhangPerimeter;
+        || role == erOverhangPerimeter
+        || role == erColorInterfacePerimeter;
 }
 
 inline bool is_internal_perimeter(ExtrusionRole role)

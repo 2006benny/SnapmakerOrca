@@ -889,6 +889,7 @@ bool PrintObject::invalidate_state_by_config_options(
             // BBS: brim generation depends on printing speed
             || opt_key == "outer_wall_speed"
             || opt_key == "small_perimeter_speed"
+            || opt_key == "color_interface_speed"
             || opt_key == "small_perimeter_threshold"
             || opt_key == "sparse_infill_speed"
             || opt_key == "inner_wall_speed"
@@ -1212,6 +1213,7 @@ bool PrintObject::invalidate_state_by_config_options(
             || opt_key == "internal_bridge_speed"
             || opt_key == "outer_wall_speed"
             || opt_key == "small_perimeter_speed"
+            || opt_key == "color_interface_speed"
             || opt_key == "small_perimeter_threshold"
             || opt_key == "sparse_infill_speed"
             || opt_key == "inner_wall_speed"

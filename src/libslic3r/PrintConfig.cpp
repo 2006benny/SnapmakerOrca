@@ -1754,6 +1754,19 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloatOrPercent(50, true));
 
+    def = this->add("color_interface_speed", coFloatOrPercent);
+    def->label = L("Color interface walls");
+    def->category = L("Speed");
+    def->tooltip = L("Speed of outer walls that coincide with the boundary of a neighboring region printed "
+                     "in another color or material. Such walls are buried inside the model, so they can be "
+                     "printed faster than visible outer walls without affecting surface quality. "
+                     "If expressed as percentage (for example: 100%) it will be calculated on the inner wall speed.");
+    def->sidetext = L("mm/s or %");
+    def->ratio_over = "inner_wall_speed";
+    def->min = 1;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloatOrPercent(100, true));
+
     def = this->add("small_perimeter_threshold", coFloat);
     def->label = L("Small perimeters threshold");
     def->category = L("Speed");

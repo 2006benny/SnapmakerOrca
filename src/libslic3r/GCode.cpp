@@ -7414,6 +7414,8 @@ std::string GCode::_extrude(const ExtrusionPath& path, std::string description, 
             if (sloped) {
                 speed = std::min(speed, m_config.scarf_joint_speed.get_abs_value(m_config.get_abs_value("outer_wall_speed")));
             }
+        } else if (path.role() == erColorInterfacePerimeter) {
+            speed = m_config.color_interface_speed.get_abs_value(m_config.get_abs_value("inner_wall_speed"));
         } else if (path.role() == erInternalBridgeInfill) {
             speed = m_config.get_abs_value("internal_bridge_speed");
         } else if (path.role() == erOverhangPerimeter || path.role() == erSupportTransition || path.role() == erBridgeInfill) {
@@ -8044,6 +8046,7 @@ std::string GCode::extrusion_role_to_string_for_parser(const ExtrusionRole& role
     case erSupportMaterialInterface: return "SupportMaterialInterface";
     case erSupportTransition: return "SupportTransition";
     case erWipeTower: return "WipeTower";
+    case erColorInterfacePerimeter: return "ColorInterfacePerimeter";
     case erCustom:
     case erMixed:
     case erCount:
